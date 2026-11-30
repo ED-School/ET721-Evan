@@ -54,7 +54,7 @@ body{
     flex-wrap: wrap;
 }
 .card{
-    gap: 1rem;
+    margin: 1rem;
     text-align: center;
     width: 300px;
     overflow: hidden;
