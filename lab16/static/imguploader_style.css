@@ -13,7 +13,7 @@ body{
 }
 #uploadForm{
     background-color: #EEE;
-    width: 1000px;
+    width: min(100%, 1000px);
     margin: 2rem auto;
     padding: 2rem;
     border-radius: 5px;
@@ -52,6 +52,7 @@ body{
 .gallery{
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
 }
 .card{
     margin: 1rem;
@@ -59,4 +60,19 @@ body{
     width: 300px;
     overflow: hidden;
     border-radius: 8px;
+}
+.btndelete{
+    margin: 0.75rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 5px;
+    color: white;
+    background-color: crimson;
+    cursor: pointer;
+}
+@media (max-width: 600px){
+    body{padding: 1rem;}
+    #uploadForm{padding: 1rem;}
+    #imageInput{max-width: 100%; margin-bottom: 1rem;}
+    .card{width: min(100%, 300px); margin: 0.5rem;}
 }

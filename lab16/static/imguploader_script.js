@@ -6,9 +6,9 @@ document.querySelector('#uploadForm').addEventListener('submit',
         const fileInput = document.querySelector('#imageInput')
         const message = document.querySelector('#message')
 
-        if(!fileInput.isDefaultNamespace.length){
+        if(!fileInput.files.length){
             message.style.color = 'red'
-            message.innerHTML = '<b>Please select an image</b>'
+            message.textContent = 'Please select an image'
             return;
         }
 
@@ -20,10 +20,10 @@ document.querySelector('#uploadForm').addEventListener('submit',
             body: formData
         })
 
-        .then(response => response.json())
-        .then(data => {
+        .then(response => response.json().then(data => ({ response, data })))
+        .then(({ response, data }) => {
             if (data.message){
-                message.innerHTML = data.message
+            message.textContent = data.message
                 message.style.color = 'green'
 
                 setTimeout(()=>{
@@ -31,13 +31,13 @@ document.querySelector('#uploadForm').addEventListener('submit',
                 }, 1000)
             }
             else{
-                message.innerHTML = data.error || 'Upload Failed!'
+                message.textContent = data.error || 'Upload Failed!'
                 message.style.color = 'red'
             }
         })
         .catch(error =>{
             console.log('Error', error)
-            message.innerHTML = 'Upload Failed!'
+            message.textContent = 'Upload Failed!'
             message.style.color = 'red'
         })
     })
@@ -46,9 +46,9 @@ function deleteimage(id){
     fetch(`/delete/${id}`, {
         method: 'DELETE'
     })
-    .then(response => response.json())
-    .then(data => {
-        if(data.message) {
+    .then(response => response.json().then(data => ({ response, data })))
+    .then(({ response, data }) => {
+        if(response.ok && data.message) {
             document.querySelector(`#image-${id}`).remove()
         }
         else{

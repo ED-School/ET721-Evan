@@ -9,7 +9,7 @@
 <body>
     <h1 class="title">Uploader Image App by Evan Dong</h1>
     <form id="uploadForm">
-        <input type="file" name="image" id="imageInput" required>
+        <input type="file" name="image" id="imageInput" accept="image/png,image/jpeg,image/gif" required>
         <button type="submit" class="btnupload">Upload Image</button>
     </form>
 
@@ -17,10 +17,10 @@
 
     <h2 class ="subtitle">Gallery</h2>
     <div class="gallery">
-        {% for images in images %}
+        {% for image in images %}
         <div class="card" id="image-{{image.id}}">
-            <img src="{{url_for('static', filename = 'uploads/+image.filename')}}"/>
-            <button class="btndelete" onclick="deleteimage('{{images.id}}')">Delete</button>
+            <img src="{{ url_for('static', filename='uploads/' ~ image.filename) }}" alt="Uploaded image">
+            <button type="button" class="btndelete" onclick="deleteimage('{{image.id}}')">Delete</button>
         </div>
         {% endfor %}
     </div>

@@ -76,15 +76,19 @@ def upload():
 #--------------------
 @app.route('/delete/<int:id>', methods=['DELETE'])
 def delete_image(id):
-    conn = get_db_connection
+    conn = get_db_connection()
     cursor = conn.cursor(dictionary=True)
-    cursor.execute('SELECT filename from images WHERE id = %s', (id,))
-    image = cursor.fetchone()
+    try:
+        cursor.execute('SELECT filename FROM images WHERE id = %s', (id,))
+        image = cursor.fetchone()
+        if image is None:
+            return jsonify({'error': 'Image not found'}), 404
 
-    cursor.execute('DELETE FROM images WHERE id = %s', (id,))
-    conn.commit
-    cursor.close()
-    conn.close()
+        cursor.execute('DELETE FROM images WHERE id = %s', (id,))
+        conn.commit()
+    finally:
+        cursor.close()
+        conn.close()
 
     filepath = os.path.join(app.config['UPLOAD_FOLDER'], image['filename'])
     if os.path.exists(filepath):
